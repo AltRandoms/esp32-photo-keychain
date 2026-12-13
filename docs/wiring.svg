@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="30" y="40" font-size="20" font-weight="600" fill="#1f2328">Wiring: ESP32-C3 SuperMini to 1.54" ST7789</text>
+
+  <!-- Board -->
+  <rect x="40" y="70" width="230" height="420" rx="8" fill="#2d3748"/>
+  <text x="155" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">ESP32-C3 SuperMini</text>
+
+  <!-- Display -->
+  <rect x="550" y="70" width="230" height="420" rx="8" fill="#2d3748"/>
+  <text x="665" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">ST7789 240x240</text>
+  <text x="665" y="120" text-anchor="middle" font-size="12" fill="#ffffff">8-pin header</text>
+
+  <!-- rows: y = 150 + i*42 -->
+  <g font-size="13">
+    <!-- row helper: board pin box at x=200, display pin box at x=560 -->
+    <!-- GND -->
+    <rect x="190" y="140" width="70" height="26" rx="6" fill="#f6f8fa" stroke="#d0d7de"/><text x="225" y="158" text-anchor="middle" fill="#1f2328">GND</text>
+    <rect x="560" y="140" width="70" height="26" rx="6" fill="#f6f8fa" stroke="#d0d7de"/><text x="595" y="158" text-anchor="middle" fill="#1f2328">GND</text>
+    <line x1="260" y1="153" x2="560" y2="153" stroke="#57606a" stroke-width="3"/>
+    <!-- 3V3 -->
+    <rect x="190" y="182" width="70" height="26" rx="6" fill="#fff8c5" stroke="#d4a72c"/><text x="225" y="200" text-anchor="middle" fill="#7d4e00">3V3</text>
+    <rect x="560" y="182" width="70" height="26" rx="6" fill="#fff8c5" stroke="#d4a72c"/><text x="595" y="200" text-anchor="middle" fill="#7d4e00">VCC</text>
+    <line x1="260" y1="195" x2="560" y2="195" stroke="#d4a72c" stroke-width="3"/>
+    <!-- SCL -->
+    <rect x="190" y="224" width="70" height="26" rx="6" fill="#ddf4ff" stroke="#54aeff"/><text x="225" y="242" text-anchor="middle" fill="#0a3069">GPIO4</text>
+    <rect x="560" y="224" width="70" height="26" rx="6" fill="#ddf4ff" stroke="#54aeff"/><text x="595" y="242" text-anchor="middle" fill="#0a3069">SCL</text>
+    <line x1="260" y1="237" x2="560" y2="237" stroke="#54aeff" stroke-width="3"/>
+    <!-- SDA -->
+    <rect x="190" y="266" width="70" height="26" rx="6" fill="#ddf4ff" stroke="#54aeff"/><text x="225" y="284" text-anchor="middle" fill="#0a3069">GPIO6</text>
+    <rect x="560" y="266" width="70" height="26" rx="6" fill="#ddf4ff" stroke="#54aeff"/><text x="595" y="284" text-anchor="middle" fill="#0a3069">SDA</text>
+    <line x1="260" y1="279" x2="560" y2="279" stroke="#54aeff" stroke-width="3"/>
+    <!-- RES -->
+    <rect x="190" y="308" width="70" height="26" rx="6" fill="#dafbe1" stroke="#4ac26b"/><text x="225" y="326" text-anchor="middle" fill="#116329">GPIO10</text>
+    <rect x="560" y="308" width="70" height="26" rx="6" fill="#dafbe1" stroke="#4ac26b"/><text x="595" y="326" text-anchor="middle" fill="#116329">RES</text>
+    <line x1="260" y1="321" x2="560" y2="321" stroke="#4ac26b" stroke-width="3"/>
+    <!-- DC -->
+    <rect x="190" y="350" width="70" height="26" rx="6" fill="#dafbe1" stroke="#4ac26b"/><text x="225" y="368" text-anchor="middle" fill="#116329">GPIO5</text>
+    <rect x="560" y="350" width="70" height="26" rx="6" fill="#dafbe1" stroke="#4ac26b"/><text x="595" y="368" text-anchor="middle" fill="#116329">DC</text>
+    <line x1="260" y1="363" x2="560" y2="363" stroke="#4ac26b" stroke-width="3"/>
+    <!-- CS -->
+    <rect x="190" y="392" width="70" height="26" rx="6" fill="#dafbe1" stroke="#4ac26b"/><text x="225" y="410" text-anchor="middle" fill="#116329">GPIO7</text>
+    <rect x="560" y="392" width="70" height="26" rx="6" fill="#dafbe1" stroke="#4ac26b"/><text x="595" y="410" text-anchor="middle" fill="#116329">CS</text>
+    <line x1="260" y1="405" x2="560" y2="405" stroke="#4ac26b" stroke-width="3"/>
+    <!-- BLK -->
+    <rect x="190" y="434" width="70" height="26" rx="6" fill="#ffebe9" stroke="#ff8182"/><text x="225" y="452" text-anchor="middle" fill="#82071e">GPIO3</text>
+    <rect x="560" y="434" width="70" height="26" rx="6" fill="#ffebe9" stroke="#ff8182"/><text x="595" y="452" text-anchor="middle" fill="#82071e">BLK</text>
+    <line x1="260" y1="447" x2="560" y2="447" stroke="#ff8182" stroke-width="3"/>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#1f2328">
+    <rect x="300" y="72" width="220" height="56" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <rect x="312" y="84" width="12" height="12" rx="3" fill="#fff8c5" stroke="#d4a72c"/><text x="330" y="94">Power</text>
+    <rect x="390" y="84" width="12" height="12" rx="3" fill="#ddf4ff" stroke="#54aeff"/><text x="408" y="94">SPI clock/data</text>
+    <rect x="312" y="106" width="12" height="12" rx="3" fill="#dafbe1" stroke="#4ac26b"/><text x="330" y="116">Control</text>
+    <rect x="390" y="106" width="12" height="12" rx="3" fill="#ffebe9" stroke="#ff8182"/><text x="408" y="116">Backlight (PWM)</text>
+  </g>
+</svg>

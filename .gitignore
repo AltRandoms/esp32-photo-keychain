@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Arduino
+firmware/**/secrets.h
+build/
+*.elf
+*.map
+
+# Python
+__pycache__/
+*.pyc

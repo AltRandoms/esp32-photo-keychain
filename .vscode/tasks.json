@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build phone page into firmware",
+      "type": "shell",
+      "command": "python tools/build.py",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Update flasher from Arduino build",
+      "type": "shell",
+      "command": "python tools/update_flasher.py \"${input:buildFolder}\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Serve flasher locally",
+      "type": "shell",
+      "command": "python -m http.server 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "buildFolder",
+      "type": "promptString",
+      "description": "Arduino build folder (the one with <sketch>.ino.bin), e.g. firmware/keychain/build/esp32.esp32.esp32c3"
+    }
+  ]
+}

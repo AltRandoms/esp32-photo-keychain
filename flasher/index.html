@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keychain Flasher</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root{--bg:#121212;--s1:#1b1b1b;--s2:#232323;--line:#2e2e2e;--text:#ededed;--muted:#9a9a9a;--blue:#1B71B9;--sky:#74ACC3;--orange:#F26A35;--red:#D3401F;--green:#3fb67a}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{max-width:460px;width:100%;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:28px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .mark{display:grid;grid-template-columns:10px 10px;gap:4px}
+  .mark i{width:10px;height:10px;border-radius:50%}
+  h1{font-size:22px}
+  h2{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  h2 .n{width:22px;height:22px;border-radius:50%;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);flex:none}
+  h2 .n.done{background:var(--green);border-color:var(--green);color:#fff}
+  .step{padding:16px 0}
+  .step+.step{border-top:1px solid var(--line)}
+  .step p{color:var(--muted);font-size:14px;margin-left:32px}
+  .act{margin:14px 0 0 32px}
+  .btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 28px;
+       font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+  .btn.ghost{background:var(--s2);color:var(--text);border:1px solid var(--line)}
+  .btn:disabled{opacity:.5;cursor:default}
+  esp-web-install-button button{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 28px;
+       font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+  .banner{display:none;background:rgba(211,64,31,.14);border:1px solid var(--red);border-radius:12px;padding:12px 14px;margin-bottom:6px;font-size:14px}
+  .banner.show{display:block}
+  .banner .row{display:flex;gap:10px;align-items:flex-start}
+  .banner b{color:#ff8a70}
+  .banner .msg{flex:1}
+  .banner button{background:none;border:0;color:var(--text);cursor:pointer;font:inherit;padding:0}
+  .banner .more{text-decoration:underline;color:#ffb3a3;margin-left:4px}
+  .banner .x{color:var(--muted);font-size:18px;line-height:1}
+  .banner ul{display:none;margin:10px 0 2px;padding-left:18px;color:#e6c8c0}
+  .banner.open ul{display:block}
+  .banner li{margin:4px 0}
+  .info{margin:14px 0 0 32px;background:var(--s2);border-radius:12px;padding:12px 14px;font-size:14px}
+  .info .k{color:var(--muted)}
+  .name{display:flex;align-items:center;gap:0;margin-top:12px;background:#151515;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .name input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:16px;padding:10px 0 10px 12px;outline:none}
+  .name span{color:var(--muted);padding-right:12px}
+  .name:focus-within{border-color:var(--sky)}
+  .row2{display:flex;gap:10px;margin-top:12px}
+  .ok{color:var(--green)}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <div class="mark"><i style="background:var(--sky)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:var(--blue)"></i></div>
+    <h1>Keychain Flasher</h1>
+  </header>
+
+  <div class="banner" id="banner">
+    <div class="row">
+      <div class="msg"><b id="bannerTitle">Couldn't connect.</b> <span id="bannerText"></span><button class="more" id="moreBtn">Read more</button></div>
+      <button class="x" id="closeBanner" aria-label="Close">&times;</button>
+    </div>
+    <ul>
+      <li>Use a USB-C <b>data</b> cable. Many cables only charge.</li>
+      <li>Close Arduino Serial Monitor or any other tab using the keychain.</li>
+      <li>Not in the list? Hold <b>BOOT</b> while plugging it in, then try again.</li>
+      <li>On Windows, pick <b>USB JTAG/serial debug unit</b>.</li>
+      <li>Use Chrome or Edge on a computer. School laptops may block USB devices.</li>
+      <li>Renaming only: press <b>RESET</b> first if the keychain went to sleep.</li>
+    </ul>
+  </div>
+
+  <section class="step">
+    <h2><span class="n" id="n1">1</span>Install</h2>
+    <p>Plug in the keychain, click Install and pick it from the list.</p>
+    <div class="act">
+      <esp-web-install-button manifest="manifest.json" id="installer">
+        <button slot="activate">Install</button>
+        <span slot="unsupported">Open this page in <b>Chrome</b> or <b>Edge</b> on a computer.</span>
+        <span slot="not-allowed">Open this page over https to install.</span>
+      </esp-web-install-button>
+    </div>
+  </section>
+
+  <section class="step" id="step2">
+    <h2><span class="n" id="n2">2</span>Wi-Fi name <span class="k" style="color:var(--muted);font-weight:400">(optional)</span></h2>
+    <p id="s2hint">Close the installer first, then connect.</p>
+    <div class="act" id="connectWrap"><button class="btn ghost" id="connectBtn">Connect</button></div>
+    <div class="info hide" id="panel">
+      <div><span class="k">Now:</span> <span id="curSsid"></span> &middot; <span class="k">password</span> <span id="curPass"></span></div>
+      <div class="name"><input id="nameIn" maxlength="20" autocomplete="off" spellcheck="false" aria-label="New Wi-Fi name"><span id="suffix"></span></div>
+      <div class="row2"><button class="btn" id="saveBtn">Save</button><button class="btn ghost" id="doneBtn">Disconnect</button></div>
+    </div>
+    <div class="info hide" id="donePanel"><span class="ok">Saved.</span> The keychain restarted as <b id="newSsid"></b>. The password stays the same.</div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const banner = $("banner");
+  const NAME_OK = /^(?=.*[A-Za-z0-9_-])[A-Za-z0-9 _-]{1,20}$/;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  function showError(title, text, noMore) {
+    $("moreBtn").classList.toggle("hide", !!noMore);
+    $("bannerTitle").textContent = title;
+    $("bannerText").textContent = text || "";
+    banner.classList.remove("open");
+    $("moreBtn").textContent = "Read more";
+    banner.classList.add("show");
+  }
+  function hideError() { banner.classList.remove("show", "open"); }
+  $("moreBtn").onclick = () => {
+    const open = banner.classList.toggle("open");
+    $("moreBtn").textContent = open ? "Show less" : "Read more";
+  };
+  $("closeBanner").onclick = hideError;
+
+  // ---- Step 1: watch the ESP Web Tools installer for problems ----
+  window.alert = msg => showError("Couldn't connect.", String(msg || ""));
+  let watched = null;
+  new MutationObserver(() => {
+    const noPort = document.querySelector("ewt-no-port-picked-dialog");
+    if (noPort) { noPort.remove(); showError("No keychain selected.", ""); }
+    const dlg = document.querySelector("ewt-install-dialog");
+    if (dlg && dlg !== watched) {
+      watched = dlg;
+      hideError();
+      let last = "";
+      const t = setInterval(() => {
+        if (!dlg.isConnected) { clearInterval(t); return; }
+        const st = dlg._installState;
+        const s = st && st.state;
+        if (s === last) return;
+        last = s;
+        if (s === "error") showError("Install failed.", st.message || "");
+        if (s === "finished") {
+          $("n1").classList.add("done");
+          $("n1").textContent = "✓";
+        }
+      }, 400);
+    }
+  }).observe(document.body, { childList: true });
+
+  // ---- Step 2: rename over USB serial (same commands as Serial Monitor) ----
+  if (!("serial" in navigator)) {
+    $("step2").classList.add("hide");
+    return;
+  }
+
+  let port = null, reader = null, lines = [], waiters = [], code = "";
+
+  function onLine(line) {
+    lines.push(line);
+    if (lines.length > 200) lines.shift();
+    waiters = waiters.filter(w => {
+      const m = line.match(w.re);
+      if (m) { w.resolve(m); return false; }
+      return true;
+    });
+  }
+  function waitFor(re, ms) {
+    return new Promise(resolve => {
+      const w = { re, resolve };
+      waiters.push(w);
+      setTimeout(() => { waiters = waiters.filter(x => x !== w); resolve(null); }, ms);
+    });
+  }
+  async function readLoop() {
+    const dec = new TextDecoder();
+    let buf = "";
+    try {
+      while (port && port.readable) {
+        reader = port.readable.getReader();
+        try {
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let i;
+            while ((i = buf.search(/\r?\n/)) >= 0) {
+              onLine(buf.slice(0, i).replace(/\r$/, ""));
+              buf = buf.slice(buf[i] === "\r" ? i + 2 : i + 1);
+            }
+          }
+        } finally { reader.releaseLock(); reader = null; }
+      }
+    } catch (e) { /* port closed or unplugged */ }
+  }
+  async function send(text) {
+    const w = port.writable.getWriter();
+    try { await w.write(new TextEncoder().encode(text + "\n")); } finally { w.releaseLock(); }
+  }
+  async function disconnect() {
+    const p = port;
+    port = null;
+    try { if (reader) await reader.cancel(); } catch (e) {}
+    try { if (p) await p.close(); } catch (e) {}
+    $("panel").classList.add("hide");
+    $("connectWrap").classList.remove("hide");
+    $("connectBtn").disabled = false;
+    $("connectBtn").textContent = "Connect";
+  }
+  async function askInfo(ms) {
+    const nameP = waitFor(/Wi-Fi name: (.+)$/, ms);
+    const passP = waitFor(/Password: (\S+)/, ms);
+    await send("info");
+    const [n, p] = await Promise.all([nameP, passP]);
+    return n && p ? { ssid: n[1].trim(), pass: p[1] } : null;
+  }
+
+  $("connectBtn").onclick = async () => {
+    hideError();
+    $("donePanel").classList.add("hide");
+    try {
+      port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+    } catch (e) {
+      port = null;
+      showError(e.name === "NotFoundError" ? "No keychain selected." : "Couldn't connect.", e.name === "NotFoundError" ? "" : e.message);
+      return;
+    }
+    $("connectBtn").disabled = true;
+    $("connectBtn").textContent = "Connecting…";
+    try {
+      await port.open({ baudRate: 115200 });
+    } catch (e) {
+      port = null;
+      await disconnect();
+      showError("Couldn't open the keychain.", "Something else may be using it.");
+      return;
+    }
+    try { await port.setSignals({ dataTerminalReady: false, requestToSend: false }); } catch (e) {}
+    readLoop();
+    await sleep(300);
+    let info = await askInfo(2500);
+    if (!info && port) {
+      // Probably asleep (Wi-Fi off). Pulse RTS to restart it, like the RESET button.
+      try {
+        await port.setSignals({ dataTerminalReady: false, requestToSend: true });
+        await sleep(120);
+        await port.setSignals({ dataTerminalReady: false, requestToSend: false });
+      } catch (e) {}
+      await sleep(3500);
+      if (port) info = await askInfo(3000).catch(() => null);
+    }
+    if (!info) {
+      await disconnect();
+      showError("Connected, but the keychain didn't answer.", "Install the firmware first, or press RESET and try again.");
+      return;
+    }
+    const m = info.ssid.match(/^(.*)-([0-9A-F]{4})$/);
+    code = m ? m[2] : "";
+    $("curSsid").textContent = info.ssid;
+    $("curPass").textContent = info.pass;
+    $("nameIn").value = m ? m[1] : info.ssid;
+    $("suffix").textContent = code ? "-" + code : "";
+    $("connectWrap").classList.add("hide");
+    $("s2hint").textContent = "Connected. Type a new name and save.";
+    $("panel").classList.remove("hide");
+    $("n2").classList.remove("done");
+    $("n2").textContent = "2";
+    $("nameIn").focus();
+  };
+
+  $("nameIn").addEventListener("keydown", e => { if (e.key === "Enter") $("saveBtn").click(); });
+
+  $("saveBtn").onclick = async () => {
+    const name = $("nameIn").value.trim();
+    if (!NAME_OK.test(name)) {
+      showError("That name won't work.", "Use 1-20 letters, numbers, spaces, - or _.", true);
+      return;
+    }
+    hideError();
+    $("saveBtn").disabled = true;
+    $("saveBtn").textContent = "Saving…";
+    try {
+      const okP = waitFor(/Saved\. Wi-Fi name after restart: (.+?)\s+\(type restart/, 3000);
+      const badP = waitFor(/Name must|ERROR/, 3000);
+      await send("name " + name);
+      const res = await Promise.race([okP, badP]);
+      if (!res || !/^Saved/.test(res[0])) throw new Error(res ? res.input.replace(/^\[keychain\]\s*/, "") : "No answer from the keychain.");
+      await send("restart");
+      await sleep(400);
+      $("newSsid").textContent = res[1].trim();
+      await disconnect();
+      $("s2hint").textContent = "Done.";
+      $("donePanel").classList.remove("hide");
+      $("n2").classList.add("done");
+      $("n2").textContent = "✓";
+    } catch (e) {
+      showError("Couldn't save the name.", e.message || "");
+    } finally {
+      $("saveBtn").disabled = false;
+      $("saveBtn").textContent = "Save";
+    }
+  };
+
+  $("doneBtn").onclick = () => { disconnect(); $("s2hint").textContent = "Close the installer first, then connect."; };
+  navigator.serial.addEventListener("disconnect", e => {
+    if (port && e.target === port) { port = null; disconnect(); showError("Keychain unplugged.", ""); }
+  });
+})();
+</script>
+</body>
+</html>

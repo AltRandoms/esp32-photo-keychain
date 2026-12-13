@@ -1,0 +1,146 @@
+<!DOCTYPE html><html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Keychain</title>
+<link rel="stylesheet" href="style.css"></head><body>
+
+<div class="top">
+ <div class="mark"><i style="background:var(--sky)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:var(--blue)"></i></div>
+ <div class="mid">
+  <button class="ib" id="undo" disabled aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <button class="ib" id="redo" disabled aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+ </div>
+ <button class="ib" id="gear" aria-label="Keychain settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+ <button class="ib" id="dl" disabled aria-label="Download"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+ <button class="send" id="send" disabled><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Send</button>
+</div>
+<div id="prog"><div></div></div>
+
+<div id="stage"><div id="wrap">
+ <canvas id="cv" width="240" height="240"></canvas>
+ <label id="empty" for="file"><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><b>Tap to add a photo</b><span>Library, camera or files</span></label>
+ <button id="blankLink">or start a blank canvas</button>
+ <button id="mini" class="hide" aria-label="Zoom back out"><canvas id="miniC" width="62" height="62"></canvas><i id="miniR"></i><span id="miniZ"></span></button>
+ <div id="badge">Original</div>
+</div></div>
+
+<nav id="toolbar">
+ <button class="tb" data-tool="new"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>New</button>
+ <button class="tb" data-tool="crop"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>Crop</button>
+ <button class="tb" data-tool="adjust"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Adjust</button>
+ <button class="tb" data-tool="draw"><svg viewBox="0 0 24 24"><path d="M9.5 14.5L19 5a2 2 0 0 0-3-3L6.5 11.5"/><path d="M7 13c-2 0-3 1.5-3 3 0 1.2-.8 2-2 2 1 1.5 2.6 2 4 2 2.5 0 4-1.7 4-4 0-1.7-1.3-3-3-3z"/></svg>Draw</button>
+ <button class="tb" data-tool="text"><svg viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg>Text</button>
+</nav>
+
+<section id="sheet">
+ <div class="sh-top">
+  <div class="handle"></div>
+  <div class="sh-head">
+   <button class="ib" id="shLeft" aria-label="Cancel"></button>
+   <h2 id="shTitle"></h2>
+   <button class="ib" id="shRight" aria-label="Done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  </div>
+ </div>
+ <div id="shBody">
+
+  <div class="view" id="v-new">
+   <label class="btn primary big" for="file"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Choose photo</label>
+   <p class="sub">Photo library, camera or files</p>
+   <div class="kcrow"><canvas id="kcThumb" width="240" height="240"></canvas><button class="btn" id="kcLoad" disabled>Load from keychain</button></div>
+   <p class="sub" id="kcMsg" style="text-align:left;margin-top:6px"></p>
+   <div class="lbl">Or start a blank canvas</div>
+   <div class="sw8" id="blankSw"></div>
+  </div>
+
+  <div class="view" id="v-crop">
+   <div class="cols">
+    <div><div class="lbl">Flip</div><div class="group">
+     <button id="fh" aria-label="Flip horizontal"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="5" height="12" rx="1" fill="currentColor"/><path d="M12 3v18"/><rect x="15" y="6" width="5" height="12" rx="1"/></svg></button>
+     <button id="fv" aria-label="Flip vertical"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="5" rx="1" fill="currentColor"/><path d="M3 12h18"/><rect x="6" y="15" width="12" height="5" rx="1"/></svg></button>
+    </div></div>
+    <div><div class="lbl">Rotate</div><div class="group">
+     <button id="rl" aria-label="Rotate left"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 8.5"/><path d="M4 3.5v5h5"/></svg></button>
+     <button id="rr" aria-label="Rotate right"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5"/><path d="M20 3.5v5h-5"/></svg></button>
+    </div></div>
+   </div>
+   <div class="lbl">Zoom</div>
+   <div class="srow"><input type="range" id="zoom" min="0.5" max="4" step="0.01" value="1"><button class="val" id="zoomV">100%</button></div>
+   <p class="sub">Drag or pinch the image to position it &middot; tap the % to reset</p>
+  </div>
+
+  <div class="view" id="v-adjust">
+   <div id="accs"></div>
+   <p class="sub">Double-tap a slider or tap its number to reset &middot; hold the image to compare</p>
+  </div>
+
+  <div class="view" id="v-draw">
+   <div class="seg" id="dMode">
+    <button data-m="brush"><svg viewBox="0 0 24 24"><path d="M9.5 14.5L19 5a2 2 0 0 0-3-3L6.5 11.5"/><path d="M7 13c-2 0-3 1.5-3 3 0 1.2-.8 2-2 2 1 1.5 2.6 2 4 2 2.5 0 4-1.7 4-4 0-1.7-1.3-3-3-3z"/></svg>Brush</button>
+    <button data-m="eraser"><svg viewBox="0 0 24 24"><path d="M20 20H9l-5-5a2 2 0 0 1 0-2.8l8.2-8.2a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L13 19"/><path d="M8 11l6 6"/></svg>Eraser</button>
+    <button data-m="fill"><svg viewBox="0 0 24 24"><path d="M4 12l7-7 7 7-7 7z"/><path d="M4 12h14"/><path d="M20.5 15s1.5 2 1.5 3a1.5 1.5 0 0 1-3 0c0-1 1.5-3 1.5-3z"/></svg>Fill</button>
+   </div>
+   <div class="lbl">Color</div>
+   <button class="chip" id="dChip"><i></i><span></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+   <div class="sw8 quick" id="dQuick"></div>
+   <div class="lbl">Size</div>
+   <div class="srow"><div class="dotw"><b id="dDot"></b></div><input type="range" id="dSize" min="1" max="40" value="6"><button class="val" id="dSizeV">6</button></div>
+   <button class="btn danger" id="dClear">Clear drawing</button>
+   <p class="sub">Pinch with two fingers to zoom in for detail &middot; tap 1&times; to zoom back out</p>
+  </div>
+
+  <div class="view" id="v-text">
+   <div id="tNone">
+    <button class="btn primary" id="tAdd" style="margin-top:6px">+ Add text</button>
+    <p class="sub">Tap a text to edit it &middot; drag to move &middot; drag the corner dot to resize</p>
+   </div>
+   <div id="tEdit">
+    <input class="field" id="tIn" maxlength="40" placeholder="Type something" autocomplete="off">
+    <div class="lbl">Style</div>
+    <div class="seg fonts" id="tFont">
+     <button data-f="bold" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-weight:700">Aa</button>
+     <button data-f="round" style="font-family:ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Varela Round',Nunito,system-ui,sans-serif;font-weight:700">Aa</button>
+     <button data-f="serif" style="font-family:ui-serif,Georgia,'Times New Roman','Noto Serif',serif;font-weight:700">Aa</button>
+     <button data-f="mono" style="font-family:ui-monospace,'SF Mono',Menlo,'Courier New','Roboto Mono',monospace;font-weight:700">Aa</button>
+    </div>
+    <div class="lbl">Color</div>
+    <button class="chip" id="tChip"><i></i><span></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="sw8 quick" id="tQuick"></div>
+    <div class="lbl">Size</div>
+    <div class="srow"><input type="range" id="tSize" min="10" max="120" value="32"><button class="val" id="tSizeV">32</button></div>
+    <div class="row2"><button class="btn" id="tOutline">Outline: On</button><button class="btn danger" id="tDel">Delete</button></div>
+    <button class="btn" id="tAdd2">+ Add another text</button>
+   </div>
+  </div>
+
+  <div class="view" id="v-settings">
+   <div class="lbl">Screen brightness</div>
+   <div class="srow"><input type="range" id="bright" min="0" max="100" value="100"><button class="val" id="brightV">100%</button></div>
+   <div class="lbl">Wi-Fi name</div>
+   <div class="namerow"><input class="field" id="nameIn" maxlength="20" autocomplete="off" spellcheck="false"><span id="codeLbl"></span></div>
+   <button class="btn" id="nameBtn" disabled>Save name</button>
+   <p class="sub" id="nameMsg"></p>
+   <div class="lbl">Wi-Fi password</div>
+   <div class="info" id="passLbl">&ndash;</div>
+   <div class="lbl">Reset</div>
+   <button class="btn danger" id="resetBtn" style="margin-top:0">Reset everything</button>
+   <p class="sub">Wi-Fi turns off 3 minutes after the last phone leaves, or after 10 minutes without activity. The image stays on. Press RESET on the keychain to edit again.</p>
+  </div>
+
+  <div class="view" id="v-color">
+   <div id="sv"><div id="svK"></div></div>
+   <div id="hue"><div id="hueK"></div></div>
+   <div class="hexrow"><span>#</span><input id="hex" maxlength="6" autocomplete="off" spellcheck="false"></div>
+   <div class="sw8" style="margin-top:14px" id="recentRow">
+    <button id="eye" aria-label="Pick from image"><svg viewBox="0 0 24 24"><path d="M2 22l1.5-4.5L13 8l3 3-9.5 9.5z"/><path d="M14 7l3-3a2.1 2.1 0 0 1 3 3l-3 3"/><path d="M12 6l6 6"/></svg></button>
+   </div>
+   <div class="lbl">Presets</div>
+   <div class="sw8" id="presets"></div>
+  </div>
+
+ </div>
+</section>
+
+<div id="toast"></div>
+<input id="file" type="file" accept="image/*" hidden>
+
+<script src="app.js"></script></body></html>
