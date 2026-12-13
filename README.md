@@ -83,6 +83,7 @@ Python 3 is the only requirement for the tasks. Compiling and uploading the firm
 1. Power the keychain. It shows a QR code with its Wi-Fi name and password.
 
 ![QR screen](docs/media/qr-screen.png)
+
 2. Scan the QR code with the phone camera to join the network. The editor opens by itself (or go to `http://192.168.4.1`).
 3. Pick a photo, edit it and tap **Send**. The keychain fades to the new picture.
 
